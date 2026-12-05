@@ -128,7 +128,6 @@ public partial class MainWindow : Window
             UpdateLeilaButtons();
             await RefreshVersionAsync();
         };
-        Loaded += async (_, _) => await RefreshVersionAsync();
         Closing += (_, _) => FlushLaunchOptionsSave();   // a launch-options edit made just before closing is saved
         StateChanged += (_, _) =>
         {
