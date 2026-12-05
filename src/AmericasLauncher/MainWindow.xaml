@@ -594,12 +594,20 @@
         </Grid.RowDefinitions>
 
         <!-- Lightweight snow: a few hardware-composited particles, kept behind all controls. -->
-        <Canvas x:Name="SnowLayer" Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.34">
+        <Canvas x:Name="SnowLayer" Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.34" CacheMode="BitmapCache">
             <Canvas.Triggers>
                 <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                     <BeginStoryboard>
                         <Storyboard RepeatBehavior="Forever">
                             <DoubleAnimation Storyboard.TargetName="SnowA" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-80" To="980" Duration="0:0:17"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowA" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="12" Duration="0:0:5" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowB" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-13" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowC" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-7" To="11" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowD" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-9" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowE" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-11" To="8" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowF" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="8" To="-12" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowG" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-8" To="10" Duration="0:0:5" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowH" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="11" To="-8" Duration="0:0:8" AutoReverse="True"/>
                             <DoubleAnimation Storyboard.TargetName="SnowB" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-160" To="980" Duration="0:0:23"/>
                             <DoubleAnimation Storyboard.TargetName="SnowC" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-260" To="980" Duration="0:0:20"/>
                             <DoubleAnimation Storyboard.TargetName="SnowD" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-340" To="980" Duration="0:0:26"/>
