@@ -1844,6 +1844,12 @@ public partial class MainWindow : Window
         }
     }
 
+    private void BuildRelease_Click(object sender, RoutedEventArgs e)
+    {
+        const string releaseWorkflowUrl = "https://github.com/Plutana-eng-hash/GTVI-YUUHH/actions/workflows/release.yml";
+        Process.Start(new ProcessStartInfo(releaseWorkflowUrl) { UseShellExecute = true });
+    }
+
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {
         Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
