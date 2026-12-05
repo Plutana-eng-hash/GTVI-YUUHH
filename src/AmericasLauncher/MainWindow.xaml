@@ -712,11 +712,11 @@
             </Grid.ColumnDefinitions>
 
             <!-- Background picture: slightly transparent, behind everything -->
-            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.30" IsHitTestVisible="False"/>
+            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.12" IsHitTestVisible="False"/>
 
             <!-- LEFT SIDEBAR -->
             <Border Grid.Column="0"
-                    Background="#EB181818"
+                    Background="#F20A0A0A"
                     BorderBrush="#2E2E2E"
                     BorderThickness="0,0,1,0"
                     Padding="18,20">
@@ -736,7 +736,7 @@
                                Height="96"
                                Stretch="Uniform"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <TextBlock Text="AMERICAS LAUNCHER"
+                        <TextBlock Text="N I V R A"
                                    Margin="0,12,0,2"
                                    FontSize="14"
                                    FontWeight="Bold"
@@ -746,7 +746,7 @@
                             <Hyperlink NavigateUri="https://github.com/isaac-btw/AmericasLauncher"
                                        Foreground="#9C9C9C"
                                        RequestNavigate="Hyperlink_RequestNavigate">
-                                <Run Text="Github Page"/>
+                                <Run Text="Nivra • GitHub"/>
                             </Hyperlink>
                         </TextBlock>
                     </StackPanel>
@@ -1188,129 +1188,143 @@
                     </Border>
                 </Grid>
 
-                <!-- VIEW: HOME -->
+                <!-- VIEW: HOME — redesigned Nivra game dashboard -->
                 <ScrollViewer x:Name="HomeView" Visibility="Visible" VerticalScrollBarVisibility="Auto">
-                    <Grid>
-                    <StackPanel>
+                    <Grid Margin="0,0,4,18">
+                        <StackPanel>
+                            <Grid Margin="0,4,0,22">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="N I V R A   /   GAME CENTER" FontSize="10" FontWeight="Bold" Foreground="#A3A3A3"/>
+                                    <TextBlock Text="Your library. Your settings. Your game." FontSize="30" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,7,0,4"/>
+                                    <TextBlock Text="One clean place to manage your runtime and get straight into play." FontSize="13" Foreground="#A3A3A3"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                    <Border Background="#171717" BorderBrush="#3A3A3A" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,10,0">
+                                        <StackPanel>
+                                            <TextBlock Text="LAUNCHER" FontSize="9" FontWeight="Bold" Foreground="#888888"/>
+                                            <TextBlock x:Name="DashboardVersionText" Text="NIVRA" FontSize="12" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Button x:Name="CoffeeButton" Cursor="Hand" ToolTip="Support the project" Click="Coffee_Click" Background="#171717" BorderBrush="#3A3A3A" BorderThickness="1" Padding="12,8">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="♡" FontSize="16" Foreground="#FFFFFF" Margin="0,0,7,0"/>
+                                            <TextBlock Text="Support" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
 
-                            <TextBlock Text="Nivra. Your game, ready." FontSize="36" FontWeight="Bold" Foreground="#FAFAFA"
-                                       TextWrapping="Wrap" Margin="0,6,150,8"/>
-                            <TextBlock Text="A clean home for your game. Set up once, tune your experience, then launch directly into play."
-                                       FontSize="13.5" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,0,0,20"/>
-
-                            <!-- Primary game-first launch surface. Uses the existing validated launch pipeline. -->
-                            <Border Background="#191919" BorderBrush="#666666" BorderThickness="1" CornerRadius="14" Padding="22,18" Margin="0,0,0,18">
+                            <!-- Main play surface -->
+                            <Border Background="#101010" BorderBrush="#777777" BorderThickness="1" CornerRadius="14" Padding="24" Margin="0,0,0,16">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                        <TextBlock Text="READY WHEN YOU ARE" FontSize="10.5" FontWeight="Bold" Foreground="#AFAFAF"/>
-                                        <TextBlock Text="Launch your game" FontSize="25" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,4,0,3"/>
-                                        <TextBlock Text="Starts the selected installed runtime with your saved game path and launch settings. No launcher-hub downloads or extra launcher chain."
-                                                   FontSize="12.5" Foreground="#B8B8B8" TextWrapping="Wrap" MaxWidth="700"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <Border Background="#252525" BorderBrush="#555555" BorderThickness="1" CornerRadius="4" Padding="8,4" HorizontalAlignment="Left">
+                                            <TextBlock Text="READY TO PLAY" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF" LetterSpacing="1"/>
+                                        </Border>
+                                        <TextBlock Text="Grand Theft Auto VI" FontSize="27" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,12,0,4"/>
+                                        <TextBlock Text="Select your runtime, configure your game path, and launch. Nivra keeps the setup tools close without getting in the way." FontSize="12.5" Foreground="#B0B0B0" TextWrapping="Wrap" MaxWidth="650"/>
+                                        <TextBlock x:Name="OneClickInfoText" FontSize="11.5" Foreground="#D0D0D0" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                        <TextBlock x:Name="OneClickStatusText" FontSize="11" Foreground="#A3A3A3" TextWrapping="Wrap" Margin="0,5,0,0"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Style="{StaticResource PatriotRedButton}" Content="▶  PLAY NOW"
-                                            FontSize="15" Padding="28,15" MinWidth="170" VerticalAlignment="Center"
-                                            Click="Launch_Click" ToolTip="Launch the selected game runtime"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="190">
+                                        <Button Style="{StaticResource PatriotRedButton}" Content="▶   PLAY NOW" FontSize="16" Padding="28,17" MinWidth="190" Click="Launch_Click" ToolTip="Launch the selected runtime"/>
+                                        <Button x:Name="OneClickPlayButton" Style="{StaticResource SecondaryButton}" Content="Play from Quick Setup" Margin="0,8,0,0" Padding="14,9" Click="OneClickPlay_Click"/>
+                                        <Button x:Name="OneClickGearButton" Style="{StaticResource SecondaryButton}" Content="⚙  Quick Play Settings" Margin="0,8,0,0" Padding="14,8" Click="OneClickGear_Click"/>
+                                        <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left" HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
+                                            <Border Background="#171717" BorderBrush="#555555" BorderThickness="1" CornerRadius="8" Padding="8">
+                                                <StackPanel MinWidth="180">
+                                                    <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
+                                                    <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
+                                                    <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </Popup>
+                                    </StackPanel>
                                 </Grid>
                             </Border>
-                            <Grid>
+
+                            <!-- Setup and update actions -->
+                            <Grid Margin="0,0,0,16">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="14"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <!-- Game-first dashboard: setup is available when needed; Play remains the primary action. -->
-                                    <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="7" Padding="20,16" Margin="0,0,0,0">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock Text="Your game" FontSize="18" FontWeight="Bold" Foreground="#FAFAFA"/>
-                                                <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,4,0,12"/>
-                                                <WrapPanel>
-                                                    <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
-                                                    <Button x:Name="OneClickCheckButton" Style="{StaticResource PatriotBlueButton}" Content="Check Update" Margin="0,0,10,8" Click="OneClickCheck_Click"/>
-                                                    <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build" Margin="0,0,10,8" Click="OneClickBuild_Click"/>
-                                                    <Button x:Name="OneClickPlayButton" Style="{StaticResource PatriotRedButton}" Content="Play" Margin="0,0,10,8" Click="OneClickPlay_Click"/>
-                                                </WrapPanel>
-                                                <TextBlock x:Name="OneClickStatusText" FontSize="12" Foreground="#A1A1A1" TextWrapping="Wrap"/>
-                                            </StackPanel>
-                                            <Button x:Name="OneClickGearButton" Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}"
-                                                    Padding="10,4" ToolTip="Quick Play settings" Click="OneClickGear_Click">
-                                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
-                                            </Button>
-                                            <Popup x:Name="OneClickMenu" PlacementTarget="{Binding ElementName=OneClickGearButton}" Placement="Left"
-                                                   HorizontalOffset="-6" StaysOpen="False" AllowsTransparency="True">
-                                                <Border Background="#202020" BorderBrush="#393939" BorderThickness="1" CornerRadius="10" Padding="8">
-                                                    <StackPanel MinWidth="180">
-                                                        <Button x:Name="OneClickChangeButton" Style="{StaticResource SecondaryButton}" Content="Change Settings" Margin="0,0,0,6" Click="OneClickChange_Click"/>
-                                                        <Button x:Name="OneClickNewButton" Style="{StaticResource SecondaryButton}" Content="New Setup" Margin="0,0,0,6" Click="OneClickNewSetup_Click"/>
-                                                        <Button x:Name="OneClickDeleteButton" Style="{StaticResource SecondaryButton}" Content="Delete Setup" Click="OneClickDelete_Click"/>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Popup>
-                                        </Grid>
-                                    </Border>
-                                    <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
-                                        <StackPanel>
-                                            <TextBlock Text="Planned / Future Updates" FontSize="18" FontWeight="Bold" Foreground="#FAFAFA"/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap" Margin="0,10,0,6"
-                                                       Text="•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available)."/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap"
-                                                       Text="•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published."/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap"
-                                                       Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
-                                        <StackPanel>
-                                            <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#FAFAFA"/>
-                                            <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#FAFAFA" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap" Text="•  Darner"/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap" Text="•  Foxhound"/>
-                                            <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#FAFAFA" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                            <TextBlock FontSize="12.5" Foreground="#D4D4D4" TextWrapping="Wrap" Text="•  Foxhound"/>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2">
-                                    <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="12" Padding="14,8">
-                                        <Expander x:Name="ReleaseNotesExpander" IsExpanded="True" Foreground="#FAFAFA">
-                                            <Expander.Header>
-                                                <TextBlock Text="Release Notes" FontSize="16" FontWeight="Bold" Foreground="#FAFAFA"/>
-                                            </Expander.Header>
-                                            <StackPanel x:Name="ReleaseNotesPanel" Margin="0,12,0,4"/>
-                                        </Expander>
-                                    </Border>
-                                </StackPanel>
+                                <Border Grid.Column="0" Background="#171717" BorderBrush="#383838" BorderThickness="1" CornerRadius="12" Padding="18">
+                                    <StackPanel>
+                                        <TextBlock Text="01 / QUICK SETUP" FontSize="9" FontWeight="Bold" Foreground="#9A9A9A"/>
+                                        <TextBlock Text="Get your game ready" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,4"/>
+                                        <TextBlock Text="Install or update the selected runtime, check its source, or build locally. Your existing setup is preserved." FontSize="12" Foreground="#A8A8A8" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                        <WrapPanel>
+                                            <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,8,8" Click="OneClickNewSetup_Click"/>
+                                            <Button x:Name="OneClickCheckButton" Style="{StaticResource SecondaryButton}" Content="Check update" Margin="0,0,8,8" Click="OneClickCheck_Click"/>
+                                            <Button x:Name="OneClickBuildButton" Style="{StaticResource SecondaryButton}" Content="Build runtime" Margin="0,0,8,8" Click="OneClickBuild_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="#171717" BorderBrush="#383838" BorderThickness="1" CornerRadius="12" Padding="18">
+                                    <StackPanel>
+                                        <TextBlock Text="02 / PERFORMANCE" FontSize="9" FontWeight="Bold" Foreground="#9A9A9A"/>
+                                        <TextBlock Text="See what the game is doing" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,4"/>
+                                        <TextBlock Text="ReVIctory includes a native in-game telemetry overlay. Use F3 to open it and view FPS, frame time, GPU busy time, CPU submit preparation, RAM / VRAM budget, and pipeline activity." FontSize="12" Foreground="#A8A8A8" TextWrapping="Wrap"/>
+                                        <TextBlock Text="F1: overlay menu     Q / E: switch tabs     Esc: close" FontSize="10.5" FontWeight="SemiBold" Foreground="#E0E0E0" Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                </Border>
                             </Grid>
-                    </StackPanel>
-                        <!-- Buy me a coffee: top right of Home, opens the link from the README -->
-                        <Button x:Name="CoffeeButton" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,4,0" Cursor="Hand"
-                                ToolTip="https://buymeacoffee.com/americaslauncher" Click="Coffee_Click" Panel.ZIndex="5">
-                            <Button.Template>
-                                <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Bd" Background="Transparent" CornerRadius="10" Padding="12,6">
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <TextBlock Text="☕" FontFamily="Segoe UI Emoji" FontSize="30" HorizontalAlignment="Center" Foreground="#C1C1C1"/>
-                                            <TextBlock Text="Buy me a coffee" FontSize="12.5" FontWeight="Bold" Foreground="#C1C1C1" Margin="0,2,0,0"/>
+
+                            <!-- Feature strip -->
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#121212" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Text="A" FontSize="17" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                        <TextBlock Text="RUNTIME CONTROL" FontSize="10" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,7,0,3"/>
+                                        <TextBlock Text="Choose and manage supported runners from one place." FontSize="11" Foreground="#999999" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="#121212" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Text="B" FontSize="17" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                        <TextBlock Text="TUNED SETTINGS" FontSize="10" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,7,0,3"/>
+                                        <TextBlock Text="Save GPU, console, launch arguments, and environment options." FontSize="11" Foreground="#999999" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="4" Background="#121212" BorderBrush="#333333" BorderThickness="1" CornerRadius="10" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Text="C" FontSize="17" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                        <TextBlock Text="LOCAL CONTROL" FontSize="10" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,7,0,3"/>
+                                        <TextBlock Text="Manage runner builds, cache, and game paths on your PC." FontSize="11" Foreground="#999999" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Release notes and support -->
+                            <Border Background="#171717" BorderBrush="#383838" BorderThickness="1" CornerRadius="12" Padding="18">
+                                <Expander x:Name="ReleaseNotesExpander" IsExpanded="True" Foreground="#FFFFFF">
+                                    <Expander.Header>
+                                        <StackPanel>
+                                            <TextBlock Text="WHAT'S NEW" FontSize="9" FontWeight="Bold" Foreground="#999999"/>
+                                            <TextBlock Text="Release notes" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,4,0,0"/>
                                         </StackPanel>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Bd" Property="Background" Value="#33C1C1C1"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Button.Template>
-                        </Button>
+                                    </Expander.Header>
+                                    <StackPanel x:Name="ReleaseNotesPanel" Margin="0,14,0,4"/>
+                                </Expander>
+                            </Border>
+                        </StackPanel>
                     </Grid>
                 </ScrollViewer>
 
