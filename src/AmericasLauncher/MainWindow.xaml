@@ -1226,7 +1226,7 @@
                                         </Border>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" MinWidth="190" Margin="24,0,0,0">
-                                        <Button Style="{StaticResource PatriotRedButton}" Content="▶   PLAY GTA VI" FontSize="16" Padding="24,18" MinWidth="190" Click="Launch_Click" ToolTip="Launch GTA VI with the selected runtime"/>
+                                        <Button x:Name="DashboardPlayButton" Style="{StaticResource PatriotRedButton}" Content="▶   PLAY GTA VI" FontSize="16" Padding="24,18" MinWidth="190" Click="Launch_Click" ToolTip="Launch GTA VI with the selected runtime"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Game settings" Margin="0,10,0,0" Padding="16,11" Click="DashboardSettings_Click"/>
                                         <Button Style="{StaticResource SecondaryButton}" Content="Choose runtime" Margin="0,8,0,0" Padding="16,11" Click="DashboardRunners_Click"/>
                                     </StackPanel>
