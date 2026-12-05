@@ -26,6 +26,8 @@ public partial class MainWindow : Window
     private bool _portLoadedOnce;
     private string? _latestReleaseUrl;
     private LauncherUpdateResult? _latestUpdate;   // the newer release, when one was found
+    // XAML Checked/Unchecked events can fire before the constructor has loaded configuration.
+    private bool _uiInitialized;
 
     private Process? _runningProcess;
     private Task<bool>? _gitAvailability;
@@ -139,6 +141,9 @@ public partial class MainWindow : Window
             RootGrid.Margin = isMax ? new Thickness(7) : new Thickness(0);
             MaxRestoreIcon.Data = Geometry.Parse(isMax ? "M0,2 H7 V9 H0 Z M2,2 V0 H9 V7 H7" : "M0,0 H9 V9 H0 Z");
         };
+
+        // Ignore XAML initialization events until all controls and configuration are ready.
+        _uiInitialized = true;
     }
 
     private void UpdateDashboardState()
@@ -176,6 +181,11 @@ public partial class MainWindow : Window
 
     private void SnowEnabled_Changed(object sender, RoutedEventArgs e)
     {
+        // IsChecked="True" in MainWindow.xaml raises Checked during InitializeComponent(),
+        // before _config is loaded. Do not touch configuration until construction is complete.
+        if (!_uiInitialized)
+            return;
+
         var enabled = SnowEnabledToggle.IsChecked == true;
         SnowLayer.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
         _config.SnowEnabled = enabled;
