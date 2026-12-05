@@ -584,6 +584,15 @@
     </Window.Resources>
 
     <Grid x:Name="RootGrid">
+
+        <Grid.RowDefinitions>
+            <!-- Custom Dark Title Bar matching the UI -->
+            <RowDefinition Height="36"/>
+            <!-- Minimal monochrome top accent -->
+            <RowDefinition Height="3"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
         <!-- Lightweight snow: a few hardware-composited particles, kept behind all controls. -->
         <Canvas x:Name="SnowLayer" Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.34">
             <Canvas.Triggers>
@@ -611,13 +620,6 @@
             <Ellipse x:Name="SnowG" Canvas.Left="1410" Canvas.Top="0" Width="3" Height="3" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             <Ellipse x:Name="SnowH" Canvas.Left="1550" Canvas.Top="0" Width="2" Height="2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
         </Canvas>
-        <Grid.RowDefinitions>
-            <!-- Custom Dark Title Bar matching the UI -->
-            <RowDefinition Height="36"/>
-            <!-- Minimal monochrome top accent -->
-            <RowDefinition Height="3"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
 
         <!-- CUSTOM DARK TITLE BAR -->
         <Border Grid.Row="0" Background="#181818" BorderBrush="#2E2E2E" BorderThickness="0,0,0,1">
