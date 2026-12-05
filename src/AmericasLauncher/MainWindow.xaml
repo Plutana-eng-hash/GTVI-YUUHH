@@ -9,7 +9,7 @@
         MinWidth="1024"
         MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Background="#1E1E1E"
+        Background="#0B0B0B"
         Foreground="#FAFAFA"
         FontFamily="Segoe UI"
         UseLayoutRounding="True"
@@ -594,7 +594,7 @@
         </Grid.RowDefinitions>
 
         <!-- Lightweight snow: a few hardware-composited particles, kept behind all controls. -->
-        <Canvas x:Name="SnowLayer" Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.34" CacheMode="BitmapCache">
+        <Canvas x:Name="SnowLayer" Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.42" CacheMode="BitmapCache">
             <Canvas.Triggers>
                 <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                     <BeginStoryboard>
@@ -615,6 +615,14 @@
                             <DoubleAnimation Storyboard.TargetName="SnowF" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-540" To="980" Duration="0:0:24"/>
                             <DoubleAnimation Storyboard.TargetName="SnowG" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-640" To="980" Duration="0:0:21"/>
                             <DoubleAnimation Storyboard.TargetName="SnowH" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-740" To="980" Duration="0:0:27"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowI" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-120" To="980" Duration="0:0:22"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowJ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-380" To="980" Duration="0:0:25"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowK" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-590" To="980" Duration="0:0:19"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowL" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-820" To="980" Duration="0:0:28"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowI" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-12" To="14" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowJ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-15" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowK" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="13" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowL" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-12" Duration="0:0:9" AutoReverse="True"/>
                         </Storyboard>
                     </BeginStoryboard>
                 </EventTrigger>
@@ -627,6 +635,10 @@
             <Ellipse x:Name="SnowF" Canvas.Left="1238" Canvas.Top="0" Width="2.5" Height="2.5" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             <Ellipse x:Name="SnowG" Canvas.Left="1410" Canvas.Top="0" Width="3" Height="3" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             <Ellipse x:Name="SnowH" Canvas.Left="1550" Canvas.Top="0" Width="2" Height="2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowI" Canvas.Left="190" Canvas.Top="0" Width="1.8" Height="1.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowJ" Canvas.Left="660" Canvas.Top="0" Width="2.2" Height="2.2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowK" Canvas.Left="1160" Canvas.Top="0" Width="1.8" Height="1.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowL" Canvas.Left="1480" Canvas.Top="0" Width="2.4" Height="2.4" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
         </Canvas>
 
         <!-- CUSTOM DARK TITLE BAR -->
@@ -1181,9 +1193,9 @@
                     <Grid>
                     <StackPanel>
 
-                            <TextBlock Text="Welcome to Americas Launcher" FontSize="36" FontWeight="Bold" Foreground="#FAFAFA"
+                            <TextBlock Text="Nivra. Your game, ready." FontSize="36" FontWeight="Bold" Foreground="#FAFAFA"
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
-                            <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
+                            <TextBlock Text="A clean home for your game. Set up once, tune your experience, then launch directly into play."
                                        FontSize="13.5" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,0,0,20"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -1192,7 +1204,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <!-- Quick Play: set up once, then check for updates, build and play -->
+                                    <!-- Game-first dashboard: setup is available when needed; Play remains the primary action. -->
                                     <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="7" Padding="20,16" Margin="0,0,0,0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
@@ -1200,7 +1212,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="Quick Play" FontSize="18" FontWeight="Bold" Foreground="#FAFAFA"/>
+                                                <TextBlock Text="Your game" FontSize="18" FontWeight="Bold" Foreground="#FAFAFA"/>
                                                 <TextBlock x:Name="OneClickInfoText" FontSize="12.5" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,4,0,12"/>
                                                 <WrapPanel>
                                                     <Button x:Name="OneClickSetupButton" Style="{StaticResource PatriotBlueButton}" Content="Start setup" Margin="0,0,10,8" Click="OneClickNewSetup_Click"/>
@@ -1820,7 +1832,7 @@
                                 </Border>
                             </Popup>
                             <StackPanel>
-                                <TextBlock Text="1. Get ReVIctory" FontSize="14" FontWeight="Bold" Foreground="#FAFAFA"/>
+                                <TextBlock Text="Game runtime" FontSize="14" FontWeight="Bold" Foreground="#FAFAFA"/>
                                 <TextBlock x:Name="ReVIctoryStatusText" Text="" FontSize="12" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,4,0,8"/>
                                 <WrapPanel>
                                     <Button x:Name="ReVIctoryInstallButton" Style="{StaticResource PatriotBlueButton}" Content="Install ▾"
@@ -1847,7 +1859,7 @@
 
                         <Border Background="#E0282828" BorderBrush="#393939" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <StackPanel>
-                                <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#FAFAFA"/>
+                                <TextBlock Text="Launch game" FontSize="14" FontWeight="Bold" Foreground="#FAFAFA"/>
                                 <WrapPanel Margin="0,8,0,0">
                                     <Button x:Name="ReVIctoryPlayButton" Style="{StaticResource PatriotRedButton}" Content="Launch ReVIctory"
                                             Margin="0,0,10,0" Click="ReVIctoryPlay_Click"/>
@@ -1855,6 +1867,28 @@
                                             Margin="0,0,10,0" IsEnabled="False" Click="ReVIctoryStop_Click"/>
                                 </WrapPanel>
                             </StackPanel>
+                        </Border>
+
+                        <!-- ReVIctory's real in-game telemetry HUD is toggled with F3. -->
+                        <Border Background="#171717" BorderBrush="#555555" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="LIVE PERFORMANCE HUD" FontSize="11" FontWeight="Bold" Foreground="#BDBDBD"/>
+                                    <TextBlock Text="See what your game is actually doing." FontSize="17" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,5,0,5"/>
+                                    <TextBlock Text="Press F3 in-game to toggle the native telemetry overlay. It reports live FPS, frame time (average / p90 / max), GPU busy time, CPU submit preparation, game RAM, VRAM budget usage, late command lists and pipeline compilation." FontSize="12.5" Foreground="#C4C4C4" TextWrapping="Wrap" MaxWidth="760"/>
+                                    <TextBlock Text="F1 opens Tactical Slate settings  •  Q / E switches tabs  •  Esc closes the menu" FontSize="11.5" Foreground="#969696" Margin="0,9,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="#242424" BorderBrush="#686868" BorderThickness="1" CornerRadius="8" Padding="14,10" VerticalAlignment="Center" Margin="18,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="F3" FontSize="26" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="TOGGLE HUD" FontSize="9" FontWeight="Bold" Foreground="#BDBDBD" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
                         </Border>
 
                         <!-- Log: the same as Darner's; the input line can be used at any time -->
