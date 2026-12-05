@@ -1197,6 +1197,25 @@
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
                             <TextBlock Text="A clean home for your game. Set up once, tune your experience, then launch directly into play."
                                        FontSize="13.5" Foreground="#A1A1A1" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                            <!-- Primary game-first launch surface. Uses the existing validated launch pipeline. -->
+                            <Border Background="#191919" BorderBrush="#666666" BorderThickness="1" CornerRadius="14" Padding="22,18" Margin="0,0,0,18">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="READY WHEN YOU ARE" FontSize="10.5" FontWeight="Bold" Foreground="#AFAFAF"/>
+                                        <TextBlock Text="Launch your game" FontSize="25" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,4,0,3"/>
+                                        <TextBlock Text="Starts the selected installed runtime with your saved game path and launch settings. No launcher-hub downloads or extra launcher chain."
+                                                   FontSize="12.5" Foreground="#B8B8B8" TextWrapping="Wrap" MaxWidth="700"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Style="{StaticResource PatriotRedButton}" Content="▶  PLAY NOW"
+                                            FontSize="15" Padding="28,15" MinWidth="170" VerticalAlignment="Center"
+                                            Click="Launch_Click" ToolTip="Launch the selected game runtime"/>
+                                </Grid>
+                            </Border>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
