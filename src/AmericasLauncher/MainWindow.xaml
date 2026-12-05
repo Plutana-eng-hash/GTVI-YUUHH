@@ -707,7 +707,7 @@
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="190"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
@@ -771,7 +771,7 @@
                                      Checked="Nav_Checked">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🚀" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Launch" VerticalAlignment="Center"/>
+                                <TextBlock Text="Play" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -781,7 +781,7 @@
                                      Margin="22,-2,0,4"
                                      Height="38"
                                      FontSize="13"
-                                     Checked="Nav_Checked">
+                                     Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#727272"/>
                                 <TextBlock Text="Darner" VerticalAlignment="Center"/>
@@ -794,7 +794,7 @@
                                      Margin="22,-2,0,4"
                                      Height="38"
                                      FontSize="13"
-                                     Checked="Nav_Checked">
+                                     Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#727272"/>
                                 <TextBlock Text="FoxHound" VerticalAlignment="Center"/>
@@ -807,7 +807,7 @@
                                      Margin="22,-2,0,4"
                                      Height="38"
                                      FontSize="13"
-                                     Checked="Nav_Checked">
+                                     Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#727272"/>
                                 <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
@@ -815,13 +815,13 @@
                         </RadioButton>
 
                         <!-- Save and Mods -->
-                        <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
+                        <RadioButton x:Name="SaveNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="💾" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Save" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <RadioButton x:Name="ModsNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked">
+                        <RadioButton x:Name="ModsNavButton" GroupName="Nav" Style="{StaticResource NavRadioStyle}" Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🧩" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Mods" VerticalAlignment="Center"/>
@@ -834,7 +834,7 @@
                         <!-- Port Status -->
                         <RadioButton x:Name="PortStatusNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Checked="Nav_Checked">
+                                     Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📡" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Port Status" VerticalAlignment="Center"/>
@@ -844,7 +844,7 @@
                         <!-- Runners -->
                         <RadioButton x:Name="RunnersNavButton" GroupName="Nav"
                                      Style="{StaticResource NavRadioStyle}"
-                                     Checked="Nav_Checked">
+                                     Checked="Nav_Checked" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📦" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Runners" VerticalAlignment="Center"/>
