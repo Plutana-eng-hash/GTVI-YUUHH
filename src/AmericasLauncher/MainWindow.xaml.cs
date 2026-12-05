@@ -49,6 +49,7 @@ public partial class MainWindow : Window
         Title = "Nivra Launcher";
         TitleBarText.Text = Title;
         SidebarVersionText.Text = $"v{version}";
+        DashboardVersionText.Text = $"Nivra  v{version}";
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
@@ -135,6 +136,46 @@ public partial class MainWindow : Window
             RootGrid.Margin = isMax ? new Thickness(7) : new Thickness(0);
             MaxRestoreIcon.Data = Geometry.Parse(isMax ? "M0,2 H7 V9 H0 Z M2,2 V0 H9 V7 H7" : "M0,0 H9 V9 H0 Z");
         };
+    }
+
+    private void UpdateOneClickState()
+    {
+        if (DashboardStatusText == null) return;
+
+        var profile = Selected;
+        var hasGameFolder = !string.IsNullOrWhiteSpace(_config.GameFolder) && Directory.Exists(_config.GameFolder);
+        var hasGameExe = !string.IsNullOrWhiteSpace(_config.GameExe) && File.Exists(_config.GameExe);
+        var runtimeReady = profile != null && RunnerInstalled(profile);
+        var ready = runtimeReady && hasGameFolder && hasGameExe;
+
+        DashboardVersionText.Text = $"Nivra  v{LauncherUpdateService.CurrentVersionString}";
+        DashboardRunnerText.Text = profile == null
+            ? "Runtime: none selected"
+            : $"Runtime: {profile.Name}  ·  {(runtimeReady ? "installed" : "not installed")}";
+        DashboardGameText.Text = hasGameExe
+            ? $"Game executable: {_config.GameExe}"
+            : hasGameFolder
+                ? $"Game folder: {_config.GameFolder}  ·  executable not selected"
+                : "Game location: not configured";
+
+        DashboardStatusText.Text = ready
+            ? "READY TO PLAY"
+            : !runtimeReady
+                ? "RUNTIME SETUP REQUIRED"
+                : "GAME LOCATION REQUIRED";
+        DashboardStatusText.Foreground = ready
+            ? Brushes.White
+            : Brushes.LightGray;
+    }
+
+    private void DashboardSettings_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsNavButton.IsChecked = true;
+    }
+
+    private void DashboardRunners_Click(object sender, RoutedEventArgs e)
+    {
+        LaunchNavButton.IsChecked = true;
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
