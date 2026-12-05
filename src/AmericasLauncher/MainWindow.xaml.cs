@@ -187,6 +187,11 @@ public partial class MainWindow : Window
         SettingsNavButton.IsChecked = true;
     }
 
+    private void DashboardPerformance_Click(object sender, RoutedEventArgs e)
+    {
+        ReVIctoryNavButton.IsChecked = true;
+    }
+
     private void DashboardRunners_Click(object sender, RoutedEventArgs e)
     {
         LaunchNavButton.IsChecked = true;
