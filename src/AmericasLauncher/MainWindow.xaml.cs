@@ -46,7 +46,7 @@ public partial class MainWindow : Window
 
         // The version always comes from the assembly (csproj / release tag), never from hard-coded text.
         var version = LauncherUpdateService.CurrentVersionString;
-        Title = "Americas Launcher";
+        Title = "Nivra Launcher";
         TitleBarText.Text = Title;
         SidebarVersionText.Text = $"v{version}";
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
@@ -387,7 +387,7 @@ public partial class MainWindow : Window
     private void CoolStart_Click(object sender, RoutedEventArgs e)
     {
         var confirm = LocBox.Show(
-            "Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh?",
+            "Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Nivra Launcher local files.\n\nAre you sure you want to start fresh?",
             "Cool Start (Clean Reset)",
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning);
