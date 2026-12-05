@@ -2490,7 +2490,12 @@ public partial class MainWindow : Window
 
         if (IsLeila(profile))
         {
-            if (!LeilaInstalled) { Log("Click 'Install last' first."); return; }
+            if (!LeilaInstalled)
+            {
+                Log("Install the Leila runtime from the Play page first.");
+                LaunchNavButton.IsChecked = true;
+                return;
+            }
             LaunchLeila(profile);
             return;
         }
