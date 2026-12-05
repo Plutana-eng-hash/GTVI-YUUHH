@@ -303,7 +303,31 @@
                                     <BeginStoryboard>
                                         <Storyboard>
                                             <DoubleAnimation Storyboard.TargetName="KnobShift" Storyboard.TargetProperty="X" To="20" Duration="0:0:0.15"/>
-                                        </Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-90" To="980" Duration="0:0:21"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-210" To="980" Duration="0:0:26"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-330" To="980" Duration="0:0:19"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-450" To="980" Duration="0:0:24"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-570" To="980" Duration="0:0:28"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-690" To="980" Duration="0:0:20"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-810" To="980" Duration="0:0:25"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-150" To="980" Duration="0:0:23"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-390" To="980" Duration="0:0:27"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-630" To="980" Duration="0:0:18"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-750" To="980" Duration="0:0:22"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-930" To="980" Duration="0:0:29"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-8" To="11" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-12" Duration="0:0:9" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-11" To="9" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="8" To="-10" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="12" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="11" To="-9" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-12" To="10" Duration="0:0:9" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="9" To="-11" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:7" AutoReverse="True"/>
+                </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
                                 <Trigger.ExitActions>
@@ -639,6 +663,18 @@
             <Ellipse x:Name="SnowJ" Canvas.Left="660" Canvas.Top="0" Width="2.2" Height="2.2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             <Ellipse x:Name="SnowK" Canvas.Left="1160" Canvas.Top="0" Width="1.8" Height="1.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
             <Ellipse x:Name="SnowL" Canvas.Left="1480" Canvas.Top="0" Width="2.4" Height="2.4" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowM" Canvas.Left="350" Canvas.Top="0" Width="2.4" Height="2.4" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowN" Canvas.Left="900" Canvas.Top="0" Width="2" Height="2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowO" Canvas.Left="1350" Canvas.Top="0" Width="3" Height="3" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowP" Canvas.Left="30" Canvas.Top="0" Width="2" Height="2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowQ" Canvas.Left="430" Canvas.Top="0" Width="2.5" Height="2.5" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowR" Canvas.Left="800" Canvas.Top="0" Width="1.8" Height="1.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowS" Canvas.Left="1100" Canvas.Top="0" Width="2.6" Height="2.6" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowT" Canvas.Left="1500" Canvas.Top="0" Width="2" Height="2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowU" Canvas.Left="230" Canvas.Top="0" Width="2.2" Height="2.2" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowV" Canvas.Left="600" Canvas.Top="0" Width="2.8" Height="2.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowW" Canvas.Left="1000" Canvas.Top="0" Width="1.8" Height="1.8" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+            <Ellipse x:Name="SnowX" Canvas.Left="1450" Canvas.Top="0" Width="2.3" Height="2.3" Fill="#FFFFFF"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
         </Canvas>
 
         <!-- CUSTOM DARK TITLE BAR -->
@@ -712,7 +748,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Background picture: slightly transparent, behind everything -->
-            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.12" IsHitTestVisible="False"/>
+            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" Stretch="UniformToFill" Opacity="0.04" IsHitTestVisible="False"/>
 
             <!-- LEFT SIDEBAR -->
             <Border Grid.Column="0"
@@ -2240,6 +2276,16 @@
                                         Visibility="Collapsed"
                                         Click="OpenRelease_Click"/>
                             </Grid>
+                        </Border>
+
+                        <!-- Appearance and motion -->
+                        <Border Background="#191919" BorderBrush="#393939" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="APPEARANCE" FontSize="10" FontWeight="Bold" Foreground="#A1A1A1" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="SnowEnabledToggle" Content="Snowfall background" IsChecked="True"
+                                          Checked="SnowEnabled_Changed" Unchecked="SnowEnabled_Changed"/>
+                                <TextBlock Text="A lightweight animated snowfall effect behind the launcher interface." FontSize="11" Foreground="#929292" Margin="52,5,0,0"/>
+                            </StackPanel>
                         </Border>
 
                         <!-- Build and publish a versioned Windows release through GitHub Actions. -->
