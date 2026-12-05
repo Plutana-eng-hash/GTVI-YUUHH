@@ -12,13 +12,13 @@ on:
         required: true
         type: string
       publish_release:
-        description: "Publish the build to the GitHub Releases page"
-        required: true
+        description: "CHECK THIS to publish the ZIP on GitHub Releases. Leave unchecked for a build-only artifact."
+        required: false
         default: false
         type: boolean
       prerelease:
-        description: "Mark the published release as a prerelease"
-        required: true
+        description: "Mark the GitHub Release as a prerelease (only used when publishing)"
+        required: false
         default: false
         type: boolean
 
@@ -97,7 +97,7 @@ jobs:
           retention-days: 30
 
       - name: Prepare release notes
-        if: github.event_name == 'push' || inputs.publish_release
+        if: github.event_name == 'push' || inputs.publish_release == true
         shell: pwsh
         run: |
           $file = "release-notes/${{ steps.ver.outputs.tag }}.md"
@@ -123,4 +123,4 @@ jobs:
           body_path: notes.md
           files: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip
           draft: false
-          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease == true }}
