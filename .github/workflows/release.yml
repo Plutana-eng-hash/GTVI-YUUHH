@@ -3,15 +3,21 @@ name: Build & Release
 on:
   push:
     tags:
+      - "V*.*"
       - "v*.*.*"
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (without the leading v), for example 2.2.9"
+        description: "Version (for example V1.01, V1.02, V1.10)"
         required: true
         type: string
+      publish_release:
+        description: "Publish the build to the GitHub Releases page"
+        required: true
+        default: false
+        type: boolean
       prerelease:
-        description: "Mark this release as a prerelease"
+        description: "Mark the published release as a prerelease"
         required: true
         default: false
         type: boolean
@@ -38,15 +44,23 @@ jobs:
         shell: pwsh
         run: |
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $v = "${{ inputs.version }}".Trim()
+            $raw = "${{ inputs.version }}".Trim()
+            $v = $raw -replace '^[vV]', ''
+            if ($v -notmatch '^\\d+\\.\\d{2}$') {
+              throw "Invalid version '$raw'. Use V1.01, V1.02, V1.10, and so on."
+            }
+            $tag = "V$v"
           } else {
-            $v = "${{ github.ref_name }}".TrimStart('v', 'V')
-          }
-          if ($v -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
-            throw "Invalid version '$v'. Use a version such as 2.2.9."
+            $tag = "${{ github.ref_name }}"
+            $v = $tag -replace '^[vV]', ''
+            if (($tag -match '^[vV]\\d+\\.\\d{2}$') -or ($tag -match '^v\\d+\\.\\d+\\.\\d+([.-][0-9A-Za-z.-]+)?$')) {
+              # Accept the new V1.01 format and legacy vX.Y.Z tags.
+            } else {
+              throw "Invalid tag '$tag'. Use V1.01 or a legacy vX.Y.Z tag."
+            }
           }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          "tag=v$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Restore dependencies
         run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
@@ -66,12 +80,24 @@ jobs:
           -p:DebugType=none
           -o publish
 
-      - name: Package release ZIP
+      - name: Package build ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path publish\* -DestinationPath "NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip"
+          $zip = "NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip"
+          Compress-Archive -Path publish\\* -DestinationPath $zip
+          "zip=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        id: package
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64
+          path: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Prepare release notes
+        if: github.event_name == 'push' || inputs.publish_release
         shell: pwsh
         run: |
           $file = "release-notes/${{ steps.ver.outputs.tag }}.md"
@@ -88,6 +114,7 @@ jobs:
           }
 
       - name: Publish GitHub Release
+        if: github.event_name == 'push' || inputs.publish_release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
