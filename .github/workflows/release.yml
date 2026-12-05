@@ -4,6 +4,17 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (without the leading v), for example 2.2.9"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark this release as a prerelease"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -22,48 +33,67 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      # The tag (e.g. v1.7.0) is the single source of truth for the version shown in the app.
-      - name: Resolve version from tag
+      - name: Resolve and validate release version
         id: ver
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart('v', 'V')
+          if ("${{ github.event_name }" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }".Trim()
+          } else {
+            $v = "${{ github.ref_name }".TrimStart('v', 'V')
+          }
+          if ($v -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
+            throw "Invalid version '$v'. Use a version such as 2.2.9."
+          }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=v$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Restore dependencies
-        run: dotnet restore src/NivraLauncher/NivraLauncher.csproj
+        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
 
-      - name: Publish (self-contained, single-file)
+      - name: Build
+        run: dotnet build src/AmericasLauncher/AmericasLauncher.csproj -c Release --no-restore -p:Version=${{ steps.ver.outputs.version }
+
+      - name: Publish self-contained Windows x64 app
         run: >
-          dotnet publish src/NivraLauncher/NivraLauncher.csproj
+          dotnet publish src/AmericasLauncher/AmericasLauncher.csproj
           -c Release
           -r win-x64
           --self-contained true
-          -p:Version=${{ steps.ver.outputs.version }}
+          -p:Version=${{ steps.ver.outputs.version }
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
           -p:DebugType=none
           -o publish
 
-      - name: Zip output
-        run: Compress-Archive -Path publish\* -DestinationPath NivraLauncher-${{ github.ref_name }}-win-x64.zip
+      - name: Package release ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish\* -DestinationPath "NivraLauncher-${{ steps.ver.outputs.tag }-win-x64.zip"
 
-      # These notes are also what the launcher shows in its "Updated to ..." popup.
       - name: Prepare release notes
         shell: pwsh
         run: |
-          $file = "release-notes/${{ github.ref_name }}.md"
+          $file = "release-notes/${{ steps.ver.outputs.tag }.md"
           if (Test-Path $file) {
             Copy-Item $file notes.md
           } else {
-            "See the README for installation instructions: https://github.com/${{ github.repository }}#readme" | Out-File notes.md -Encoding utf8
+            @"
+          # Nivra Launcher ${{ steps.ver.outputs.tag }
+
+          Windows x64 self-contained release.
+
+          Download the ZIP, extract it, and run NivraLauncher.exe.
+          "@ | Out-File notes.md -Encoding utf8
           }
 
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: Nivra Launcher ${{ github.ref_name }}
+          tag_name: ${{ steps.ver.outputs.tag }
+          target_commitish: ${{ github.sha }
+          name: Nivra Launcher ${{ steps.ver.outputs.tag }
           body_path: notes.md
-          files: NivraLauncher-${{ github.ref_name }}-win-x64.zip
+          files: NivraLauncher-${{ steps.ver.outputs.tag }-win-x64.zip
           draft: false
-          prerelease: false
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }
