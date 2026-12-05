@@ -192,7 +192,7 @@ public partial class MainWindow
         {
             _leilaBusy = false;
             UpdateLeilaButtons();
-            RefreshVersionAsync().ConfigureAwait(false);
+            _ = RefreshVersionAsync(); // Refresh in the background after the install operation.
         }
     }
 
