@@ -53,6 +53,8 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        SnowEnabledToggle.IsChecked = _config.SnowEnabled;
+        SnowLayer.Visibility = _config.SnowEnabled ? Visibility.Visible : Visibility.Collapsed;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -170,6 +172,14 @@ public partial class MainWindow : Window
             ? Brushes.White
             : Brushes.LightGray;
         DashboardPlayButton.Content = _launchCts != null ? "■   STOP GAME" : "▶   PLAY GTA VI";
+    }
+
+    private void SnowEnabled_Changed(object sender, RoutedEventArgs e)
+    {
+        var enabled = SnowEnabledToggle.IsChecked == true;
+        SnowLayer.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+        _config.SnowEnabled = enabled;
+        _configService.Save(_config);
     }
 
     private void DashboardSettings_Click(object sender, RoutedEventArgs e)
