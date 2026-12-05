@@ -104,7 +104,7 @@ public partial class MainWindow : Window
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
             {
                 LoadReleaseNotes();
-                UpdateOneClickState();
+                UpdateDashboardState();
                 Localizer.ApplyAll();
 
                 // These operations are asynchronous; start them only after the initial window has rendered.
@@ -127,7 +127,7 @@ public partial class MainWindow : Window
             UpdateGpuState();
             UpdateRunnerLegendAndButtons(Selected);
             UpdateLeilaButtons();
-            UpdateOneClickState();
+            UpdateDashboardState();
             await RefreshVersionAsync();
         };
         Closing += (_, _) => FlushLaunchOptionsSave();   // a launch-options edit made just before closing is saved
@@ -139,7 +139,7 @@ public partial class MainWindow : Window
         };
     }
 
-    private void UpdateOneClickState()
+    private void UpdateDashboardState()
     {
         if (DashboardStatusText == null) return;
 
@@ -1467,7 +1467,7 @@ public partial class MainWindow : Window
         if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
+        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateDashboardState(); }
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -2270,7 +2270,7 @@ public partial class MainWindow : Window
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
         UpdateLeilaButtons();
-        UpdateOneClickState();
+        UpdateDashboardState();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
@@ -2373,7 +2373,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
-        UpdateOneClickState();
+        UpdateDashboardState();
     }
 
     private void BrowseExe_Click(object sender, RoutedEventArgs e)
@@ -2397,7 +2397,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
-        UpdateOneClickState();
+        UpdateDashboardState();
     }
 
     private async void UpdateSource_Click(object sender, RoutedEventArgs e)
