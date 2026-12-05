@@ -32,5 +32,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AmericasLauncher-win-x64
+          name: NivraLauncher-win-x64
           path: publish/
