@@ -303,31 +303,7 @@
                                     <BeginStoryboard>
                                         <Storyboard>
                                             <DoubleAnimation Storyboard.TargetName="KnobShift" Storyboard.TargetProperty="X" To="20" Duration="0:0:0.15"/>
-                                                    <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-90" To="980" Duration="0:0:21"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-210" To="980" Duration="0:0:26"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-330" To="980" Duration="0:0:19"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-450" To="980" Duration="0:0:24"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-570" To="980" Duration="0:0:28"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-690" To="980" Duration="0:0:20"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-810" To="980" Duration="0:0:25"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-150" To="980" Duration="0:0:23"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-390" To="980" Duration="0:0:27"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-630" To="980" Duration="0:0:18"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-750" To="980" Duration="0:0:22"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-930" To="980" Duration="0:0:29"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:7" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:8" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-8" To="11" Duration="0:0:6" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-12" Duration="0:0:9" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-11" To="9" Duration="0:0:7" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="8" To="-10" Duration="0:0:6" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="12" Duration="0:0:8" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="11" To="-9" Duration="0:0:7" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-12" To="10" Duration="0:0:9" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="9" To="-11" Duration="0:0:6" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:8" AutoReverse="True"/>
-                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:7" AutoReverse="True"/>
-                </Storyboard>
+                                        </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
                                 <Trigger.ExitActions>
@@ -647,6 +623,30 @@
                             <DoubleAnimation Storyboard.TargetName="SnowJ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-15" Duration="0:0:8" AutoReverse="True"/>
                             <DoubleAnimation Storyboard.TargetName="SnowK" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="13" Duration="0:0:7" AutoReverse="True"/>
                             <DoubleAnimation Storyboard.TargetName="SnowL" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-12" Duration="0:0:9" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-90" To="980" Duration="0:0:21"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-210" To="980" Duration="0:0:26"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-330" To="980" Duration="0:0:19"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-450" To="980" Duration="0:0:24"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-570" To="980" Duration="0:0:28"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-690" To="980" Duration="0:0:20"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-810" To="980" Duration="0:0:25"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-150" To="980" Duration="0:0:23"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-390" To="980" Duration="0:0:27"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-630" To="980" Duration="0:0:18"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-750" To="980" Duration="0:0:22"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-930" To="980" Duration="0:0:29"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowM" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowN" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowO" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-8" To="11" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowP" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="10" To="-12" Duration="0:0:9" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowQ" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-11" To="9" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowR" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="8" To="-10" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowS" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-9" To="12" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowT" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="11" To="-9" Duration="0:0:7" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowU" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-12" To="10" Duration="0:0:9" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowV" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="9" To="-11" Duration="0:0:6" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowW" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-10" To="12" Duration="0:0:8" AutoReverse="True"/>
+                            <DoubleAnimation Storyboard.TargetName="SnowX" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="12" To="-10" Duration="0:0:7" AutoReverse="True"/>
                         </Storyboard>
                     </BeginStoryboard>
                 </EventTrigger>
