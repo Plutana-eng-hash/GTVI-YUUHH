@@ -46,14 +46,14 @@ jobs:
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
             $raw = "${{ inputs.version }}".Trim()
             $v = $raw -replace '^[vV]', ''
-            if ($v -notmatch '^\\d+\\.\\d{2}$') {
+            if ($v -notmatch '^\d+\.\d{2}$') {
               throw "Invalid version '$raw'. Use V1.01, V1.02, V1.10, and so on."
             }
             $tag = "V$v"
           } else {
             $tag = "${{ github.ref_name }}"
             $v = $tag -replace '^[vV]', ''
-            if (($tag -match '^[vV]\\d+\\.\\d{2}$') -or ($tag -match '^v\\d+\\.\\d+\\.\\d+([.-][0-9A-Za-z.-]+)?$')) {
+            if (($tag -match '^[vV]\d+\.\d{2}$') -or ($tag -match '^v\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$')) {
               # Accept the new V1.01 format and legacy vX.Y.Z tags.
             } else {
               throw "Invalid tag '$tag'. Use V1.01 or a legacy vX.Y.Z tag."
@@ -84,7 +84,7 @@ jobs:
         shell: pwsh
         run: |
           $zip = "NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip"
-          Compress-Archive -Path publish\\* -DestinationPath $zip
+          Compress-Archive -Path publish\* -DestinationPath $zip
           "zip=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         id: package
 
