@@ -159,14 +159,17 @@ public partial class MainWindow : Window
                 ? $"Game folder: {_config.GameFolder}  ·  executable not selected"
                 : "Game location: not configured";
 
-        DashboardStatusText.Text = ready
-            ? "READY TO PLAY"
-            : !runtimeReady
-                ? "RUNTIME SETUP REQUIRED"
-                : "GAME LOCATION REQUIRED";
-        DashboardStatusText.Foreground = ready
+        DashboardStatusText.Text = _launchCts != null
+            ? "GAME RUNNING · PLAY TO STOP"
+            : ready
+                ? "READY TO PLAY"
+                : !runtimeReady
+                    ? "RUNTIME SETUP REQUIRED"
+                    : "GAME LOCATION REQUIRED";
+        DashboardStatusText.Foreground = ready || _launchCts != null
             ? Brushes.White
             : Brushes.LightGray;
+        DashboardPlayButton.Content = _launchCts != null ? "■   STOP GAME" : "▶   PLAY GTA VI";
     }
 
     private void DashboardSettings_Click(object sender, RoutedEventArgs e)
@@ -2267,6 +2270,7 @@ public partial class MainWindow : Window
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
         UpdateLeilaButtons();
+        UpdateOneClickState();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
@@ -2466,7 +2470,12 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (Selected is not { } profile) return;
+        if (Selected is not { } profile)
+        {
+            Log("Choose a runtime on the Play page first.");
+            LaunchNavButton.IsChecked = true;
+            return;
+        }
         FlushLaunchOptionsSave();
 
         if (IsLeila(profile))
@@ -2479,12 +2488,14 @@ public partial class MainWindow : Window
         if (!RunnerInstalled(profile))
         {
             Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
+            LaunchNavButton.IsChecked = true;
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe))
         {
             UpdateMissingPathsBanner();
-            Log("Game Folder and Game Exe are not selected. Please select them in Settings.");
+            Log("Select the game folder and executable in Settings before launching.");
+            SettingsNavButton.IsChecked = true;
             return;
         }
 
@@ -2492,21 +2503,10 @@ public partial class MainWindow : Window
         var exe = Path.GetFullPath(_config.GameExe);
         if (!exe.StartsWith(folder, StringComparison.OrdinalIgnoreCase))
         {
-            Log("The game exe must be inside the selected game folder.");
+            Log("The selected executable must be inside the selected game folder.");
+            SettingsNavButton.IsChecked = true;
             return;
         }
-
-        // Tell the player what changed before the game starts; Cancel keeps the game from starting.
-        var notice = LocBox.Show(
-            "Before the game starts:\n\n" +
-            "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
-            "By the second or third time you play, the pipelines are built.\n\n" +
-            "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
-            "try the other Xbox Series version.\n\n" +
-            "• Using each runner's recommended settings is advised. You can see the recommended settings and what " +
-            "they do in Settings.",
-            "Before you launch", MessageBoxButton.OKCancel, MessageBoxImage.Information);
-        if (notice != MessageBoxResult.OK) return;
 
         var cts = new CancellationTokenSource();
         _launchCts = cts;
