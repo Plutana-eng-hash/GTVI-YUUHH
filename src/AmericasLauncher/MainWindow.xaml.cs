@@ -127,6 +127,7 @@ public partial class MainWindow : Window
             UpdateGpuState();
             UpdateRunnerLegendAndButtons(Selected);
             UpdateLeilaButtons();
+            UpdateOneClickState();
             await RefreshVersionAsync();
         };
         Closing += (_, _) => FlushLaunchOptionsSave();   // a launch-options edit made just before closing is saved
@@ -2368,6 +2369,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
+        UpdateOneClickState();
     }
 
     private void BrowseExe_Click(object sender, RoutedEventArgs e)
@@ -2391,6 +2393,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
+        UpdateOneClickState();
     }
 
     private async void UpdateSource_Click(object sender, RoutedEventArgs e)
