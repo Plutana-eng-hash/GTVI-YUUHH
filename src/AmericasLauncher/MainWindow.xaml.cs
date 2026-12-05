@@ -96,10 +96,22 @@ public partial class MainWindow : Window
         EnsureLogTimer();
 
 
-        Loaded += (_, _) => { LoadReleaseNotes(); UpdateOneClickState(); Localizer.ApplyAll(); };   // the launcher opens on Home
-        Loaded += async (_, _) => await AutoCheckUpdateAsync();
+        // Let WPF present the first frame before doing release-note work or starting network checks.
+        // BeginInvoke at ApplicationIdle keeps startup responsive while preserving the Home-first experience.
+        Loaded += (_, _) =>
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
+            {
+                LoadReleaseNotes();
+                UpdateOneClickState();
+                Localizer.ApplyAll();
 
-        Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
+                // These operations are asynchronous; start them only after the initial window has rendered.
+                _ = AutoCheckUpdateAsync();
+                _ = CheckAllRunnersHealthAsync();
+                _ = RefreshVersionAsync();
+            }));
+        };
         UpdateRunnerLegendAndButtons(Selected);
 
         // Attached after the initial selection so it does not fire during setup.
