@@ -37,10 +37,10 @@ jobs:
         id: ver
         shell: pwsh
         run: |
-          if ("${{ github.event_name }" -eq "workflow_dispatch") {
-            $v = "${{ inputs.version }".Trim()
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }}".Trim()
           } else {
-            $v = "${{ github.ref_name }".TrimStart('v', 'V')
+            $v = "${{ github.ref_name }}".TrimStart('v', 'V')
           }
           if ($v -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
             throw "Invalid version '$v'. Use a version such as 2.2.9."
@@ -52,7 +52,7 @@ jobs:
         run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
 
       - name: Build
-        run: dotnet build src/AmericasLauncher/AmericasLauncher.csproj -c Release --no-restore -p:Version=${{ steps.ver.outputs.version }
+        run: dotnet build src/AmericasLauncher/AmericasLauncher.csproj -c Release --no-restore -p:Version=${{ steps.ver.outputs.version }}
 
       - name: Publish self-contained Windows x64 app
         run: >
@@ -60,7 +60,7 @@ jobs:
           -c Release
           -r win-x64
           --self-contained true
-          -p:Version=${{ steps.ver.outputs.version }
+          -p:Version=${{ steps.ver.outputs.version }}
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
           -p:DebugType=none
@@ -69,17 +69,17 @@ jobs:
       - name: Package release ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path publish\* -DestinationPath "NivraLauncher-${{ steps.ver.outputs.tag }-win-x64.zip"
+          Compress-Archive -Path publish\* -DestinationPath "NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip"
 
       - name: Prepare release notes
         shell: pwsh
         run: |
-          $file = "release-notes/${{ steps.ver.outputs.tag }.md"
+          $file = "release-notes/${{ steps.ver.outputs.tag }}.md"
           if (Test-Path $file) {
             Copy-Item $file notes.md
           } else {
             @"
-          # Nivra Launcher ${{ steps.ver.outputs.tag }
+          # Nivra Launcher ${{ steps.ver.outputs.tag }}
 
           Windows x64 self-contained release.
 
@@ -90,10 +90,10 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.ver.outputs.tag }
-          target_commitish: ${{ github.sha }
-          name: Nivra Launcher ${{ steps.ver.outputs.tag }
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Nivra Launcher ${{ steps.ver.outputs.tag }}
           body_path: notes.md
-          files: NivraLauncher-${{ steps.ver.outputs.tag }-win-x64.zip
+          files: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip
           draft: false
-          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
