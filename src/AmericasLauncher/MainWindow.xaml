@@ -2284,6 +2284,30 @@
                             </Grid>
                         </Border>
 
+                        <!-- Build and publish a versioned Windows release through GitHub Actions. -->
+                        <Border Background="#191919"
+                                BorderBrush="#555555"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="20"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Build &amp; Publish Release" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    <TextBlock Text="Builds the self-contained Windows x64 launcher, packages it as a ZIP, and publishes it on GitHub Releases. Choose the version and prerelease option on the next page."
+                                               FontSize="12.5" Foreground="#B8B8B8" TextWrapping="Wrap" Margin="0,5,16,0"/>
+                                    <TextBlock Text="The release is only published after the build and packaging steps succeed." FontSize="11" Foreground="#929292" Margin="0,7,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource PatriotRedButton}" Content="BUILD RELEASE  ↗"
+                                        Padding="18,11" VerticalAlignment="Center" Click="BuildRelease_Click"
+                                        ToolTip="Open the GitHub Actions release builder"/>
+                            </Grid>
+                        </Border>
+
                         <Border Background="#282828"
                                 BorderBrush="#393939"
                                 BorderThickness="1"
