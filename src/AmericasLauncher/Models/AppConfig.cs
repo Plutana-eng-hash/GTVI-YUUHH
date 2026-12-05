@@ -26,6 +26,9 @@ public sealed class AppConfig
     /// <summary>Home > Quick Play: the runner of the finished setup ("" = no setup).</summary>
     public string OneClickRunnerId { get; set; } = "";
 
+    /// <summary>Show the lightweight snowfall background in the launcher.</summary>
+    public bool SnowEnabled { get; set; } = true;
+
     public string GameFolder { get; set; } = "";
     public string GameExe { get; set; } = "";
     public string SelectedRunnerId { get; set; } = "nvidia";
