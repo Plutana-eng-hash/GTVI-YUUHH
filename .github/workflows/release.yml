@@ -3,7 +3,24 @@ name: Build & Release
 on:
   push:
     tags:
+      - "V*.*"
       - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (for example V1.01, V1.02, V1.10)"
+        required: true
+        type: string
+      publish_release:
+        description: "CHECK THIS to publish the ZIP on GitHub Releases. Leave unchecked for a build-only artifact."
+        required: false
+        default: false
+        type: boolean
+      prerelease:
+        description: "Mark the GitHub Release as a prerelease (only used when publishing)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -22,20 +39,38 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      # The tag (e.g. v1.7.0) is the single source of truth for the version shown in the app.
-      - name: Resolve version from tag
+      - name: Resolve and validate release version
         id: ver
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart('v', 'V')
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $raw = "${{ inputs.version }}".Trim()
+            $v = $raw -replace '^[vV]', ''
+            if ($v -notmatch '^\d+\.\d{2}$') {
+              throw "Invalid version '$raw'. Use V1.01, V1.02, V1.10, and so on."
+            }
+            $tag = "V$v"
+          } else {
+            $tag = "${{ github.ref_name }}"
+            $v = $tag -replace '^[vV]', ''
+            if (($tag -match '^[vV]\d+\.\d{2}$') -or ($tag -match '^v\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$')) {
+              # Accept the new V1.01 format and legacy vX.Y.Z tags.
+            } else {
+              throw "Invalid tag '$tag'. Use V1.01 or a legacy vX.Y.Z tag."
+            }
+          }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Restore dependencies
-        run: dotnet restore src/NivraLauncher/NivraLauncher.csproj
+        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
 
-      - name: Publish (self-contained, single-file)
+      - name: Build
+        run: dotnet build src/AmericasLauncher/AmericasLauncher.csproj -c Release --no-restore -p:Version=${{ steps.ver.outputs.version }}
+
+      - name: Publish self-contained Windows x64 app
         run: >
-          dotnet publish src/NivraLauncher/NivraLauncher.csproj
+          dotnet publish src/AmericasLauncher/AmericasLauncher.csproj
           -c Release
           -r win-x64
           --self-contained true
@@ -45,25 +80,47 @@ jobs:
           -p:DebugType=none
           -o publish
 
-      - name: Zip output
-        run: Compress-Archive -Path publish\* -DestinationPath NivraLauncher-${{ github.ref_name }}-win-x64.zip
-
-      # These notes are also what the launcher shows in its "Updated to ..." popup.
-      - name: Prepare release notes
+      - name: Package build ZIP
         shell: pwsh
         run: |
-          $file = "release-notes/${{ github.ref_name }}.md"
+          $zip = "NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip"
+          Compress-Archive -Path publish\* -DestinationPath $zip
+          "zip=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        id: package
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64
+          path: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Prepare release notes
+        if: github.event_name == 'push' || inputs.publish_release == true
+        shell: pwsh
+        run: |
+          $file = "release-notes/${{ steps.ver.outputs.tag }}.md"
           if (Test-Path $file) {
             Copy-Item $file notes.md
           } else {
-            "See the README for installation instructions: https://github.com/${{ github.repository }}#readme" | Out-File notes.md -Encoding utf8
+            @"
+          # Nivra Launcher ${{ steps.ver.outputs.tag }}
+
+          Windows x64 self-contained release.
+
+          Download the ZIP, extract it, and run NivraLauncher.exe.
+          "@ | Out-File notes.md -Encoding utf8
           }
 
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' || inputs.publish_release == true
         uses: softprops/action-gh-release@v2
         with:
-          name: Nivra Launcher ${{ github.ref_name }}
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Nivra Launcher ${{ steps.ver.outputs.tag }}
           body_path: notes.md
-          files: NivraLauncher-${{ github.ref_name }}-win-x64.zip
+          files: NivraLauncher-${{ steps.ver.outputs.tag }}-win-x64.zip
           draft: false
-          prerelease: false
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease == true }}

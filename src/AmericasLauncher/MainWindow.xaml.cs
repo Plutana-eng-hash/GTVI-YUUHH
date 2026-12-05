@@ -49,9 +49,12 @@ public partial class MainWindow : Window
         Title = "Nivra Launcher";
         TitleBarText.Text = Title;
         SidebarVersionText.Text = $"v{version}";
+        DashboardVersionText.Text = $"Nivra  v{version}";
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        SnowEnabledToggle.IsChecked = _config.SnowEnabled;
+        SnowLayer.Visibility = _config.SnowEnabled ? Visibility.Visible : Visibility.Collapsed;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -103,7 +106,7 @@ public partial class MainWindow : Window
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
             {
                 LoadReleaseNotes();
-                UpdateOneClickState();
+                UpdateDashboardState();
                 Localizer.ApplyAll();
 
                 // These operations are asynchronous; start them only after the initial window has rendered.
@@ -126,6 +129,7 @@ public partial class MainWindow : Window
             UpdateGpuState();
             UpdateRunnerLegendAndButtons(Selected);
             UpdateLeilaButtons();
+            UpdateDashboardState();
             await RefreshVersionAsync();
         };
         Closing += (_, _) => FlushLaunchOptionsSave();   // a launch-options edit made just before closing is saved
@@ -135,6 +139,62 @@ public partial class MainWindow : Window
             RootGrid.Margin = isMax ? new Thickness(7) : new Thickness(0);
             MaxRestoreIcon.Data = Geometry.Parse(isMax ? "M0,2 H7 V9 H0 Z M2,2 V0 H9 V7 H7" : "M0,0 H9 V9 H0 Z");
         };
+    }
+
+    private void UpdateDashboardState()
+    {
+        if (DashboardStatusText == null) return;
+
+        var profile = Selected;
+        var hasGameFolder = !string.IsNullOrWhiteSpace(_config.GameFolder) && Directory.Exists(_config.GameFolder);
+        var hasGameExe = !string.IsNullOrWhiteSpace(_config.GameExe) && File.Exists(_config.GameExe);
+        var runtimeReady = profile != null && RunnerInstalled(profile);
+        var ready = runtimeReady && hasGameFolder && hasGameExe;
+
+        DashboardVersionText.Text = $"Nivra  v{LauncherUpdateService.CurrentVersionString}";
+        DashboardRunnerText.Text = profile == null
+            ? "Runtime: none selected"
+            : $"Runtime: {profile.Name}  ·  {(runtimeReady ? "installed" : "not installed")}";
+        DashboardGameText.Text = hasGameExe
+            ? $"Game executable: {_config.GameExe}"
+            : hasGameFolder
+                ? $"Game folder: {_config.GameFolder}  ·  executable not selected"
+                : "Game location: not configured";
+
+        DashboardStatusText.Text = _launchCts != null
+            ? "GAME RUNNING · PLAY TO STOP"
+            : ready
+                ? "READY TO PLAY"
+                : !runtimeReady
+                    ? "RUNTIME SETUP REQUIRED"
+                    : "GAME LOCATION REQUIRED";
+        DashboardStatusText.Foreground = ready || _launchCts != null
+            ? Brushes.White
+            : Brushes.LightGray;
+        DashboardPlayButton.Content = _launchCts != null ? "■   STOP GAME" : "▶   PLAY GTA VI";
+    }
+
+    private void SnowEnabled_Changed(object sender, RoutedEventArgs e)
+    {
+        var enabled = SnowEnabledToggle.IsChecked == true;
+        SnowLayer.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+        _config.SnowEnabled = enabled;
+        _configService.Save(_config);
+    }
+
+    private void DashboardSettings_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsNavButton.IsChecked = true;
+    }
+
+    private void DashboardPerformance_Click(object sender, RoutedEventArgs e)
+    {
+        ReVIctoryNavButton.IsChecked = true;
+    }
+
+    private void DashboardRunners_Click(object sender, RoutedEventArgs e)
+    {
+        LaunchNavButton.IsChecked = true;
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -1422,7 +1482,7 @@ public partial class MainWindow : Window
         if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
+        if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateDashboardState(); }
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -1844,6 +1904,12 @@ public partial class MainWindow : Window
         }
     }
 
+    private void BuildRelease_Click(object sender, RoutedEventArgs e)
+    {
+        const string releaseWorkflowUrl = "https://github.com/Plutana-eng-hash/GTVI-YUUHH/actions/workflows/release.yml";
+        Process.Start(new ProcessStartInfo(releaseWorkflowUrl) { UseShellExecute = true });
+    }
+
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {
         Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
@@ -2219,6 +2285,7 @@ public partial class MainWindow : Window
         RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
         UpdateLeilaButtons();
+        UpdateDashboardState();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
@@ -2321,6 +2388,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
+        UpdateDashboardState();
     }
 
     private void BrowseExe_Click(object sender, RoutedEventArgs e)
@@ -2344,6 +2412,7 @@ public partial class MainWindow : Window
             _configService.Save(_config);
             UpdateMissingPathsBanner();
         }
+        UpdateDashboardState();
     }
 
     private async void UpdateSource_Click(object sender, RoutedEventArgs e)
@@ -2416,12 +2485,22 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (Selected is not { } profile) return;
+        if (Selected is not { } profile)
+        {
+            Log("Choose a runtime on the Play page first.");
+            LaunchNavButton.IsChecked = true;
+            return;
+        }
         FlushLaunchOptionsSave();
 
         if (IsLeila(profile))
         {
-            if (!LeilaInstalled) { Log("Click 'Install last' first."); return; }
+            if (!LeilaInstalled)
+            {
+                Log("Install the Leila runtime from the Play page first.");
+                LaunchNavButton.IsChecked = true;
+                return;
+            }
             LaunchLeila(profile);
             return;
         }
@@ -2429,12 +2508,14 @@ public partial class MainWindow : Window
         if (!RunnerInstalled(profile))
         {
             Log(_config.ReviewBeforeBuild ? "Click 'Update Source', then 'Build' first." : "Click 'Install / Update' first.");
+            LaunchNavButton.IsChecked = true;
             return;
         }
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || string.IsNullOrWhiteSpace(_config.GameExe))
         {
             UpdateMissingPathsBanner();
-            Log("Game Folder and Game Exe are not selected. Please select them in Settings.");
+            Log("Select the game folder and executable in Settings before launching.");
+            SettingsNavButton.IsChecked = true;
             return;
         }
 
@@ -2442,21 +2523,10 @@ public partial class MainWindow : Window
         var exe = Path.GetFullPath(_config.GameExe);
         if (!exe.StartsWith(folder, StringComparison.OrdinalIgnoreCase))
         {
-            Log("The game exe must be inside the selected game folder.");
+            Log("The selected executable must be inside the selected game folder.");
+            SettingsNavButton.IsChecked = true;
             return;
         }
-
-        // Tell the player what changed before the game starts; Cancel keeps the game from starting.
-        var notice = LocBox.Show(
-            "Before the game starts:\n\n" +
-            "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
-            "By the second or third time you play, the pipelines are built.\n\n" +
-            "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
-            "try the other Xbox Series version.\n\n" +
-            "• Using each runner's recommended settings is advised. You can see the recommended settings and what " +
-            "they do in Settings.",
-            "Before you launch", MessageBoxButton.OKCancel, MessageBoxImage.Information);
-        if (notice != MessageBoxResult.OK) return;
 
         var cts = new CancellationTokenSource();
         _launchCts = cts;
