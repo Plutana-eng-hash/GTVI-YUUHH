@@ -26,7 +26,8 @@ jobs:
           dotnet publish src/AmericasLauncher/AmericasLauncher.csproj
           -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:IncludeNativeLibrariesForSelfExtract=false
+          -p:PublishReadyToRun=true
           -o publish
 
       - name: Upload artifact
